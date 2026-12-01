@@ -1,8 +1,6 @@
 import sys
 from collections import defaultdict
-from functools import reduce
-from operator import mul
-
+import math
 
 def parse(instr: str) -> list[int]:
     return [int(x) for x in instr.splitlines()]
@@ -17,7 +15,7 @@ def run(instr: str, reverse: bool) -> int:
     top_three = [
         x[0] for x in sorted(totals.items(), key=lambda x: x[1], reverse=reverse)[:3]
     ]
-    return reduce(mul, top_three)
+    return math.prod(top_three)
 
 
 def one(instr: str) -> int:
