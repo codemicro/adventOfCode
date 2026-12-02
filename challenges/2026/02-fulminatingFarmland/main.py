@@ -22,27 +22,33 @@ def one(instr: str):
     return counter
 
 
-NEXT_INSTRUCTIONS = {x: (WAYPOINTS[i+1:] + WAYPOINTS[:i] + x)[::-1] for i, x in enumerate(WAYPOINTS)}
+# NEXT_INSTRUCTIONS = {x: (WAYPOINTS[i+1:] + WAYPOINTS[:i] + x)[::-1] for i, x in enumerate(WAYPOINTS)}
+
+
+def sort_program(program: str) -> str:
+    key = WAYPOINTS[0] + WAYPOINTS[1:][::-1]
+    return "".join(sorted(program, key=lambda x: key.find(x)))
 
 
 def two(instr: str):
-    program = Counter(instr)
-    path = cycle(WAYPOINTS)
+    return one(sort_program(instr))
+    # program = Counter(instr)
+    # path = cycle(WAYPOINTS)
 
-    counter = 0
-    current = next(path)
+    # counter = 0
+    # current = next(path)
     
-    while program.total() != 0:
-        target = next(x for x in NEXT_INSTRUCTIONS[current] if program[x] != 0)
-        program[target] -= 1
+    # while program.total() != 0:
+    #     target = next(x for x in NEXT_INSTRUCTIONS[current] if program[x] != 0)
+    #     program[target] -= 1
 
-        while True:
-            counter += 1
-            current = next(path)
-            if current == target:
-                break
+    #     while True:
+    #         counter += 1
+    #         current = next(path)
+    #         if current == target:
+    #             break
 
-    return counter            
+    # return counter            
 
 
 def _debug(*args, **kwargs):
